@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A0807">
+    <meta name="description"
+        content="KOMO by Kaffa — Gujarat's grandest café experience. A 25,000 sq ft luxury lifestyle café in Bodakdev, Ahmedabad, by Kaffa Coffee Roasters. Signature brews, brunch, and dramatic design. Open daily 12 PM – 11 PM.">
+    <meta name="keywords"
+        content="KOMO by Kaffa, café in Bodakdev Ahmedabad, Kaffa Coffee Roasters, luxury café Gujarat, biggest café in Ahmedabad">
+    <meta property="og:title" content="KOMO by Kaffa — Gujarat's Grandest Café Experience">
+    <meta property="og:description"
+        content="A 25,000 sq ft luxury lifestyle café in Bodakdev, Ahmedabad, by Kaffa Coffee Roasters. Soaring ceilings, 3D relief art, signature brews.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <title>KOMO by Kaffa — Gujarat's Grandest Café Experience | Café in Bodakdev, Ahmedabad</title>
+    <style>
+        /* ═══ Reset & Base ═══ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --night: #0A0807;
+            --cream: #F4EFE6;
+            --amber: #D4AF37;
+            --coal: #15110E;
+            --espresso: #2A211D;
+            --sand: #A69C95;
+            --ink: #110D0B;
+            --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--night);
+            color: var(--cream);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--amber);
+            color: var(--ink);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--night);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--espresso);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a87a24;
+        }
+
+        /* ═══ Film Grain Overlay ═══ */
+        .komo-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            pointer-events: none;
+            opacity: 0.18;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 180px 180px;
+        }
+
+        /* ═══ Navbar ═══ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(10, 8, 7, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background-color 0.5s, border-color 0.5s;
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 5rem;
+            padding: 0 1.5rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 50;
+        }
+
+        .nav-logo-text {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: 0.22em;
+            color: var(--cream);
+        }
+
+        .nav-logo-sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: var(--sand);
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--sand);
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--amber);
+        }
+
+        .nav-reserve-btn {
+            display: inline-block;
+            border-radius: 9999px;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            padding: 0.625rem 1.5rem;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--amber);
+            transition: all 0.3s;
+        }
+
+        .nav-reserve-btn:hover {
+            background: var(--amber);
+            color: var(--ink);
+        }
+
+        .nav-mobile-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--cream);
+            cursor: pointer;
+            z-index: 50;
+        }
+
+        /* Mobile Nav Overlay */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: rgba(10, 8, 7, 0.98);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .mobile-nav.open {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--sand);
+            transition: color 0.3s;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--amber);
+        }
+
+        /* ═══ Hero Section ═══ */
+        .hero {
+            position: relative;
+            height: 100svh;
+            min-height: 640px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(10, 8, 7, 0.7), rgba(10, 8, 7, 0.35) 50%, var(--night));
+        }
+
+        .hero-overlay-dark {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 8, 7, 0.25);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 1.5rem;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5em;
+            color: var(--amber);
+        }
+
+        .hero-title {
+            margin-top: 1.5rem;
+            font-family: var(--font-serif);
+            color: var(--cream);
+            line-height: 0.85;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title-main {
+            display: block;
+            font-size: 24vw;
+        }
+
+        .hero-title-sub {
+            display: block;
+            font-size: 8vw;
+            font-style: italic;
+            font-weight: 300;
+            color: rgba(244, 239, 230, 0.9);
+        }
+
+        .hero-desc {
+            margin-top: 2rem;
+            max-width: 36rem;
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(244, 239, 230, 0.8);
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            margin-top: 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            border-radius: 9999px;
+            background: var(--amber);
+            padding: 1rem 2.25rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--ink);
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--cream);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            border-radius: 9999px;
+            border: 1px solid rgba(244, 239, 230, 0.4);
+            padding: 1rem 2.25rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--cream);
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .hero-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: rgba(244, 239, 230, 0.6);
+        }
+
+        .hero-footer .hide-mobile {
+            display: none;
+        }
+
+        .hero-scroll-cue {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--amber);
+        }
+
+        /* ═══ Marquee ═══ */
+        .marquee-section {
+            border-top: 1px solid var(--espresso);
+            border-bottom: 1px solid var(--espresso);
+            padding: 2rem 0;
+            overflow: hidden;
+            background: var(--night);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: komo-marquee 55s linear infinite;
+        }
+
+        .marquee-group {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-text {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.875rem;
+            color: rgba(244, 239, 230, 0.85);
+            white-space: nowrap;
+            padding: 0 2rem;
+        }
+
+        .marquee-diamond {
+            display: inline-block;
+            height: 0.5rem;
+            width: 0.5rem;
+            transform: rotate(45deg);
+            background: rgba(212, 175, 55, 0.7);
+        }
+
+        @keyframes komo-marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ═══ Section Label ═══ */
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--amber);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-label-line {
+            display: inline-block;
+            height: 1px;
+            width: 2.5rem;
+            background: rgba(212, 175, 55, 0.6);
+        }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: 2.25rem;
+            line-height: 1.05;
+            color: var(--cream);
+        }
+
+        .section-heading .accent {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+        /* ═══ Story / Manifesto ═══ */
+        .story-section {
+            padding: 6rem 1.5rem;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .chapters {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .chapter {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 1.5rem;
+            align-items: start;
+            border-top: 1px solid var(--espresso);
+            padding-top: 2.5rem;
+        }
+
+        .chapter-number {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 300;
+            font-size: 3.75rem;
+            color: rgba(212, 175, 55, 0.35);
+            line-height: 1;
+        }
+
+        .chapter-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .chapter-body {
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.625;
+            color: rgba(244, 239, 230, 0.7);
+            max-width: 42rem;
+        }
+
+        /* Story Image Band */
+        .story-image-band {
+            margin-top: 6rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            height: 60vh;
+        }
+
+        .story-image-band img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 120%;
+            object-fit: cover;
+            top: -10%;
+        }
+
+        .story-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 8, 7, 0.35);
+        }
+
+        .story-image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .story-image-quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.875rem;
+            color: var(--cream);
+            max-width: 42rem;
+            line-height: 1.25;
+        }
+
+        .story-image-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: rgba(244, 239, 230, 0.7);
+        }
+
+        /* ═══ Gallery / Ambience ═══ */
+        .ambience-section {
+            padding: 6rem 1.5rem;
+            background: var(--coal);
+            border-top: 1px solid var(--espresso);
+            border-bottom: 1px solid var(--espresso);
+        }
+
+        .ambience-header {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .ambience-subtitle {
+            max-width: 24rem;
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(244, 239, 230, 0.6);
+            line-height: 1.625;
+        }
+
+        .gallery-grid {
+            columns: 1;
+            gap: 1.5rem;
+        }
+
+        .gallery-tile {
+            position: relative;
+            margin-bottom: 1.5rem;
+            break-inside: avoid;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            border: 1px solid var(--espresso);
+        }
+
+        .gallery-tile img {
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease-out, filter 0.7s ease-out;
+            transform: scale(1.05);
+        }
+
+        .gallery-tile:hover img {
+            transform: scale(1);
+            filter: brightness(1.1);
+        }
+
+        .gallery-tile .aspect-3-4 {
+            aspect-ratio: 3/4;
+        }
+
+        .gallery-tile .aspect-4-3 {
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            inset: auto 0 0 0;
+            background: linear-gradient(to top, rgba(10, 8, 7, 0.9), transparent);
+            padding: 3.5rem 1.25rem 1.25rem;
+            opacity: 0;
+            transform: translateY(0.75rem);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .gallery-tile:hover .gallery-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-caption span {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--cream);
+        }
+
+        /* ═══ Menu Section ═══ */
+        .menu-section {
+            padding: 6rem 1.5rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3.5rem;
+        }
+
+        .menu-sidebar h2 {
+            margin-bottom: 0;
+        }
+
+        .menu-sidebar-desc {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(244, 239, 230, 0.6);
+            line-height: 1.625;
+            max-width: 24rem;
+        }
+
+        .btn-outline-amber {
+            display: inline-block;
+            margin-top: 2.5rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            padding: 1rem 2.25rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--amber);
+            transition: all 0.3s;
+        }
+
+        .btn-outline-amber:hover {
+            background: var(--amber);
+            color: var(--ink);
+        }
+
+        .menu-categories {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        .menu-cat-title {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--amber);
+            margin-bottom: 1.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--espresso);
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: baseline;
+            font-size: 1rem;
+        }
+
+        .menu-item-name {
+            font-weight: 300;
+            color: rgba(244, 239, 230, 0.85);
+        }
+
+        .menu-item-dots {
+            margin: 0 0.75rem;
+            flex: 1;
+            border-bottom: 1px dotted rgba(166, 156, 149, 0.3);
+            transform: translateY(-0.25rem);
+        }
+
+        .menu-item-price {
+            font-family: var(--font-serif);
+            color: rgba(212, 175, 55, 0.9);
+        }
+
+        /* ═══ Visit Section ═══ */
+        .visit-section {
+            padding: 6rem 1.5rem;
+            background: var(--coal);
+            border-top: 1px solid var(--espresso);
+            border-bottom: 1px solid var(--espresso);
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .visit-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .visit-detail-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--amber);
+            margin-bottom: 0.5rem;
+        }
+
+        .visit-detail-value {
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(244, 239, 230, 0.8);
+            line-height: 1.6;
+        }
+
+        .map-frame {
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid var(--espresso);
+            min-height: 380px;
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            border: none;
+            filter: grayscale(0.6) sepia(0.25) contrast(0.95) brightness(0.9);
+            transition: filter 0.6s;
+        }
+
+        .map-frame:hover iframe {
+            filter: grayscale(0) sepia(0) contrast(1) brightness(1);
+        }
+
+        /* ═══ Reserve Section ═══ */
+        .reserve-section {
+            padding: 6rem 1.5rem;
+            text-align: center;
+        }
+
+        .reserve-section .section-heading {
+            margin-bottom: 1rem;
+        }
+
+        .reserve-desc {
+            max-width: 32rem;
+            margin: 0 auto 3rem;
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(244, 239, 230, 0.6);
+            line-height: 1.625;
+        }
+
+        .reserve-form {
+            max-width: 32rem;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .reserve-form input,
+        .reserve-form select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--coal);
+            border: 1px solid var(--espresso);
+            border-radius: 0.375rem;
+            color: var(--cream);
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            color-scheme: dark;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .reserve-form input:focus,
+        .reserve-form select:focus {
+            border-color: var(--amber);
+        }
+
+        .reserve-form input::placeholder {
+            color: var(--sand);
+        }
+
+        .reserve-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .reserve-submit {
+            margin-top: 0.5rem;
+            width: 100%;
+            border-radius: 9999px;
+            background: var(--amber);
+            padding: 1rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--ink);
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            transition: background 0.3s;
+        }
+
+        .reserve-submit:hover {
+            background: var(--cream);
+        }
+
+        /* ═══ Footer ═══ */
+        .site-footer {
+            border-top: 1px solid var(--espresso);
+            background: var(--night);
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--espresso);
+        }
+
+        .footer-brand-text {
+            font-family: var(--font-serif);
+            font-size: 6vw;
+            letter-spacing: 0.22em;
+            color: rgba(244, 239, 230, 0.1);
+            line-height: 1;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .footer-links-group h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--amber);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links-group a {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 300;
+            color: rgba(244, 239, 230, 0.6);
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links-group a:hover {
+            color: var(--amber);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: rgba(244, 239, 230, 0.4);
+        }
+
+        /* ═══ Responsive ═══ */
+        @media (min-width: 768px) {
+            .navbar-inner {
+                padding: 0 3rem;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .nav-mobile-toggle {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 0 3rem;
+            }
+
+            .hero-eyebrow {
+                font-size: 12px;
+            }
+
+            .hero-title-main {
+                font-size: 19vw;
+            }
+
+            .hero-title-sub {
+                font-size: 5.5vw;
+            }
+
+            .hero-desc {
+                font-size: 1.125rem;
+            }
+
+            .hero-footer-inner {
+                padding: 1.25rem 3rem;
+                font-size: 11px;
+            }
+
+            .hero-footer .hide-mobile {
+                display: inline;
+            }
+
+            .marquee-text {
+                font-size: 3rem;
+                padding: 0 3rem;
+            }
+
+            .marquee-section {
+                padding: 2.5rem 0;
+            }
+
+            .section-heading {
+                font-size: 3rem;
+            }
+
+            .story-section {
+                padding: 9rem 3rem;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr 2fr;
+                gap: 2rem;
+            }
+
+            .chapter-title {
+                font-size: 1.875rem;
+            }
+
+            .chapter-body {
+                font-size: 1.125rem;
+            }
+
+            .chapter-number {
+                font-size: 4.5rem;
+            }
+
+            .story-image-band {
+                height: 75vh;
+                margin-top: 9rem;
+            }
+
+            .story-image-caption {
+                padding: 3.5rem;
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+
+            .story-image-quote {
+                font-size: 3rem;
+            }
+
+            .ambience-section {
+                padding: 9rem 3rem;
+            }
+
+            .ambience-header {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+                margin-bottom: 5rem;
+            }
+
+            .gallery-grid {
+                columns: 2;
+            }
+
+            .menu-section {
+                padding: 9rem 3rem;
+            }
+
+            .menu-categories {
+                grid-template-columns: 1fr 1fr;
+                column-gap: 3.5rem;
+            }
+
+            .menu-cat-title {
+                font-size: 1.875rem;
+            }
+
+            .menu-item {
+                font-size: 1.125rem;
+            }
+
+            .visit-section {
+                padding: 9rem 3rem;
+            }
+
+            .visit-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 5rem;
+            }
+
+            .reserve-section {
+                padding: 9rem 3rem;
+            }
+
+            .site-footer {
+                padding: 4rem 3rem 2rem;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand-text {
+                font-size: 4vw;
+            }
+
+            .footer-links {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .navbar-inner {
+                padding: 0 6rem;
+            }
+
+            .hero-content {
+                padding: 0 6rem;
+            }
+
+            .hero-footer-inner {
+                padding: 1.25rem 6rem;
+            }
+
+            .hero-title-main {
+                font-size: 16vw;
+            }
+
+            .hero-title-sub {
+                font-size: 4.2vw;
+            }
+
+            .section-heading {
+                font-size: 3.75rem;
+            }
+
+            .story-section {
+                padding: 9rem 6rem;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr 2fr;
+                gap: 2rem;
+            }
+
+            .chapters {
+                padding-left: 4rem;
+            }
+
+            .ambience-section {
+                padding: 9rem 6rem;
+            }
+
+            .gallery-grid {
+                columns: 3;
+            }
+
+            .menu-section {
+                padding: 9rem 6rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr 2fr;
+                gap: 2.5rem;
+            }
+
+            .visit-section {
+                padding: 9rem 6rem;
+            }
+
+            .reserve-section {
+                padding: 9rem 6rem;
+            }
+
+            .site-footer {
+                padding: 4rem 6rem 2rem;
+            }
+        }
+
+        /* ═══ Animations ═══ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Film Grain -->
+    <div class="komo-grain" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="top">
+        <div class="navbar-inner">
+            <a href="#top" class="nav-logo">
+                <span class="nav-logo-text">KOMO</span>
+                <span class="nav-logo-sub">by Kaffa</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#story" class="nav-link">Story</a>
+                <a href="#ambience" class="nav-link">Ambience</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#visit" class="nav-link">Visit</a>
+                <a href="#reserve" class="nav-reserve-btn">Reserve</a>
+            </nav>
+            <button class="nav-mobile-toggle" aria-label="Toggle navigation menu"
+                onclick="document.querySelector('.mobile-nav').classList.toggle('open')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12h16"></path>
+                    <path d="M4 18h16"></path>
+                    <path d="M4 6h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav">
+        <a href="#story" onclick="document.querySelector('.mobile-nav').classList.remove('open')">Story</a>
+        <a href="#ambience" onclick="document.querySelector('.mobile-nav').classList.remove('open')">Ambience</a>
+        <a href="#menu" onclick="document.querySelector('.mobile-nav').classList.remove('open')">Menu</a>
+        <a href="#visit" onclick="document.querySelector('.mobile-nav').classList.remove('open')">Visit</a>
+        <a href="#reserve" class="nav-reserve-btn"
+            onclick="document.querySelector('.mobile-nav').classList.remove('open')">Reserve</a>
+    </div>
+
+    <main>
+        <!-- ═══ Hero ═══ -->
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="./KOMO by Kaffa — Gujarat's Grandest Café Experience _ Café in Bodakdev, Ahmedabad_files/komo-grand.jpg"
+                    alt="Soaring sculptural ceiling and arched windows of the KOMO by Kaffa grand hall">
+            </div>
+            <div class="hero-overlay-gradient"></div>
+            <div class="hero-overlay-dark"></div>
+            <div class="hero-content">
+                <span class="hero-eyebrow">Kaffa Coffee Roasters Presents</span>
+                <h1 class="hero-title">
+                    <span class="hero-title-main">KOMO</span>
+                    <span class="hero-title-sub">by Kaffa</span>
+                </h1>
+                <p class="hero-desc">Gujarat's grandest café experience — 25,000 square feet of sculptural stone, amber
+                    light, and slow mornings that stretch past midnight.</p>
+                <div class="hero-buttons">
+                    <a href="#reserve" class="btn-primary">Reserve a Table</a>
+                    <a href="#menu" class="btn-outline">View Menu</a>
+                </div>
+            </div>
+            <div class="hero-footer">
+                <div class="hero-footer-inner">
+                    <span>Bodakdev · Ahmedabad</span>
+                    <span class="hide-mobile">Open Daily · 11:00 AM — 12:00 AM</span>
+                    <span class="hide-mobile">Est. November 2025</span>
+                    <a href="#story" class="hero-scroll-cue" aria-label="Scroll to story">
+                        Scroll
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"></path>
+                            <path d="m19 12-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ Marquee ═══ -->
+        <section class="marquee-section" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span class="marquee-item"><span class="marquee-text">Gujarat's Grandest Café Experience</span><span
+                            class="marquee-diamond"></span></span>
+                    <span class="marquee-item"><span class="marquee-text">KOMO by Kaffa</span><span
+                            class="marquee-diamond"></span></span>
+                    <span class="marquee-item"><span class="marquee-text">25,000 Sq Ft of Wonder</span><span
+                            class="marquee-diamond"></span></span>
+                    <span class="marquee-item"><span class="marquee-text">Bodakdev · Ahmedabad</span><span
+                            class="marquee-diamond"></span></span>
+                    <span class="marquee-item"><span class="marquee-text">Brewed by Kaffa Coffee Roasters</span><span
+                            class="marquee-diamond"></span></span>
+                </div>
+                <div class="marquee-group">
+                    <span class="marquee-item"><span class="marquee-text">Gujarat's Grandest Café Experience</span><span
+                            class="marquee-diamond"></span></span>
+                    <span class="marquee-item"><span class="marquee-text">KOMO by Kaffa</span><span
+                            class="marquee-diamond"></span></span>
+                    <span class="marquee-item"><span class="marquee-text">25,000 Sq Ft of Wonder</span><span
+                            class="marquee-diamond"></span></span>
+                    <span class="marquee-item"><span class="marquee-text">Bodakdev · Ahmedabad</span><span
+                            class="marquee-diamond"></span></span>
+                    <span class="marquee-item"><span class="marquee-text">Brewed by Kaffa Coffee Roasters</span><span
+                            class="marquee-diamond"></span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ Story ═══ -->
+        <section id="story" class="story-section">
+            <div class="story-grid">
+                <div>
+                    <p class="section-label"><span class="section-label-line"></span>The KOMO Story</p>
+                    <h2 class="section-heading">A café built<br>like a <span class="accent">monument</span></h2>
+                </div>
+                <div class="chapters">
+                    <div class="chapter fade-in">
+                        <span class="chapter-number">01</span>
+                        <div>
+                            <h3 class="chapter-title">The Brainchild</h3>
+                            <p class="chapter-body">Born of Kaffa Coffee Roasters — the Ahmedabad roastery founded by
+                                Anand Heena Thakkar — KOMO is coffee craftsmanship let off the leash. Every cup begins
+                                with beans roasted by the house that built its name on them.</p>
+                        </div>
+                    </div>
+                    <div class="chapter fade-in">
+                        <span class="chapter-number">02</span>
+                        <div>
+                            <h3 class="chapter-title">The Scale</h3>
+                            <p class="chapter-body">Roughly 25,000 square feet beneath soaring vaulted ceilings, KOMO is
+                                one of the largest cafés in Gujarat. A grand hall, intimate alcoves, and room for every
+                                celebration the city can dream up.</p>
+                        </div>
+                    </div>
+                    <div class="chapter fade-in">
+                        <span class="chapter-number">03</span>
+                        <div>
+                            <h3 class="chapter-title">The Design</h3>
+                            <p class="chapter-body">Hand-sculpted 3D relief walls of animals and trees. Monumental
+                                arched windows. Velvet, travertine, warm amber lamplight and three-blade statement fans
+                                — a room designed to be photographed, and remembered.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-image-band fade-in">
+                <img src="./KOMO by Kaffa — Gujarat's Grandest Café Experience _ Café in Bodakdev, Ahmedabad_files/komo-entrance.webp"
+                    alt="The KOMO by Kaffa entrance at night — a hand-sculpted relief wall with backlit signage">
+                <div class="story-image-overlay"></div>
+                <div class="story-image-caption">
+                    <p class="story-image-quote">"The grandest room Ahmedabad has ever had a coffee in."</p>
+                    <p class="story-image-label">The Entrance Wall · Night</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ Ambience / Gallery ═══ -->
+        <section id="ambience" class="ambience-section">
+            <div class="ambience-header fade-in">
+                <div>
+                    <p class="section-label"><span class="section-label-line"></span>Ambience</p>
+                    <h2 class="section-heading">Every corner,<br>a <span class="accent">postcard</span></h2>
+                </div>
+                <p class="ambience-subtitle">Sculpted relief walls, cathedral arches and layered amber light — built for
+                    group hangouts, celebrations and photoshoots.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <figure class="gallery-tile fade-in">
+                    <img src="./KOMO by Kaffa — Gujarat's Grandest Café Experience _ Café in Bodakdev, Ahmedabad_files/komo-hall.jpg"
+                        alt="Vaulted dining hall with backlit pottery shelves" class="aspect-3-4" loading="lazy">
+                    <figcaption class="gallery-caption"><span>The Pottery Hall</span></figcaption>
+                </figure>
+                <figure class="gallery-tile fade-in">
+                    <img src="./KOMO by Kaffa — Gujarat's Grandest Café Experience _ Café in Bodakdev, Ahmedabad_files/photo-1670404161009-29548c027d06"
+                        alt="Latte art poured under warm café lighting" class="aspect-4-3" loading="lazy">
+                    <figcaption class="gallery-caption"><span>The Pour</span></figcaption>
+                </figure>
+                <figure class="gallery-tile fade-in">
+                    <img src="./KOMO by Kaffa — Gujarat's Grandest Café Experience _ Café in Bodakdev, Ahmedabad_files/komo-evening.webp"
+                        alt="Warm amber evening interior with arched windows" class="aspect-3-4" loading="lazy">
+                    <figcaption class="gallery-caption"><span>Amber Hour</span></figcaption>
+                </figure>
+                <figure class="gallery-tile fade-in">
+                    <img src="./KOMO by Kaffa — Gujarat's Grandest Café Experience _ Café in Bodakdev, Ahmedabad_files/photo-1753791320863-bda47c67cd00"
+                        alt="Elegantly plated burrata under warm restaurant lighting" class="aspect-4-3" loading="lazy">
+                    <figcaption class="gallery-caption"><span>From the Kitchen</span></figcaption>
+                </figure>
+                <figure class="gallery-tile fade-in">
+                    <img src="./KOMO by Kaffa — Gujarat's Grandest Café Experience _ Café in Bodakdev, Ahmedabad_files/komo-grand.jpg"
+                        alt="The grand hall's sculptural ceiling and towering arched windows" class="aspect-4-3"
+                        loading="lazy">
+                    <figcaption class="gallery-caption"><span>The Grand Hall</span></figcaption>
+                </figure>
+                <figure class="gallery-tile fade-in">
+                    <img src="./KOMO by Kaffa — Gujarat's Grandest Café Experience _ Café in Bodakdev, Ahmedabad_files/komo-entrance.webp"
+                        alt="Relief-carved entrance wall glowing at night" class="aspect-3-4" loading="lazy">
+                    <figcaption class="gallery-caption"><span>The Arrival</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ═══ Menu ═══ -->
+        <section id="menu" class="menu-section">
+            <div class="menu-grid">
+                <div class="menu-sidebar">
+                    <p class="section-label"><span class="section-label-line"></span>The Menu</p>
+                    <h2 class="section-heading">Eleven pages<br>of <span class="accent">cravings</span></h2>
+                    <p class="menu-sidebar-desc">A preview of the house favourites — from Kaffa's single-origin brews to
+                        benne dosas and truffle fries. Average for two: ₹800–₹1,600.</p>
+                    <a href="https://wa.me/919925076666?text=Hello%20KOMO!%20Could%20you%20share%20the%20full%20menu%20with%20me%3F"
+                        target="_blank" rel="noopener noreferrer" class="btn-outline-amber">Get the Full Menu</a>
+                </div>
+                <div class="menu-categories">
+                    <div class="fade-in">
+                        <h3 class="menu-cat-title">Coffee &amp; Brews</h3>
+                        <ul class="menu-items">
+                            <li class="menu-item"><span class="menu-item-name">Kaffa Signature Cold Brew</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹320</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Single-Origin Pour Over</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹350</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Spanish Latte</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹300</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Classic Espresso</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹180</span></li>
+                        </ul>
+                    </div>
+                    <div class="fade-in">
+                        <h3 class="menu-cat-title">Brunch</h3>
+                        <ul class="menu-items">
+                            <li class="menu-item"><span class="menu-item-name">Benne Dosa</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹340</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Croissant Toast</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹380</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Avocado Plate</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹420</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Belgian Waffle</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹360</span></li>
+                        </ul>
+                    </div>
+                    <div class="fade-in">
+                        <h3 class="menu-cat-title">Mains</h3>
+                        <ul class="menu-items">
+                            <li class="menu-item"><span class="menu-item-name">Truffle Alfredo Pasta</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹520</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Wood-Fired Margherita</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹480</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Pesto Genovese</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹500</span></li>
+                        </ul>
+                    </div>
+                    <div class="fade-in">
+                        <h3 class="menu-cat-title">Shareables</h3>
+                        <ul class="menu-items">
+                            <li class="menu-item"><span class="menu-item-name">Parmesan Truffle Fries</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹380</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Mezze Platter</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹560</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Loaded Nachos</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹420</span></li>
+                        </ul>
+                    </div>
+                    <div class="fade-in">
+                        <h3 class="menu-cat-title">Desserts</h3>
+                        <ul class="menu-items">
+                            <li class="menu-item"><span class="menu-item-name">Tiramisu</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹340</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Basque Cheesecake</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹380</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Kaffa Affogato</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹300</span></li>
+                        </ul>
+                    </div>
+                    <div class="fade-in">
+                        <h3 class="menu-cat-title">Mocktails &amp; Juices</h3>
+                        <ul class="menu-items">
+                            <li class="menu-item"><span class="menu-item-name">Smoked Orange Cooler</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹280</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Rose Lychee Fizz</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹300</span></li>
+                            <li class="menu-item"><span class="menu-item-name">Fresh Sugarcane</span><span
+                                    class="menu-item-dots"></span><span class="menu-item-price">₹180</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ Visit ═══ -->
+        <section id="visit" class="visit-section">
+            <div class="visit-grid">
+                <div class="fade-in">
+                    <p class="section-label"><span class="section-label-line"></span>Plan Your Visit</p>
+                    <h2 class="section-heading">Find <span class="accent">us</span></h2>
+                    <div class="visit-details" style="margin-top: 2.5rem;">
+                        <div>
+                            <p class="visit-detail-label">Address</p>
+                            <p class="visit-detail-value">KOMO by Kaffa,<br>Near XYZ Circle,<br>Bodakdev,
+                                Ahmedabad,<br>Gujarat 380054</p>
+                        </div>
+                        <div>
+                            <p class="visit-detail-label">Hours</p>
+                            <p class="visit-detail-value">Monday — Sunday<br>11:00 AM — 12:00 AM</p>
+                        </div>
+                        <div>
+                            <p class="visit-detail-label">Contact</p>
+                            <p class="visit-detail-value">+91 99250 76666</p>
+                        </div>
+                        <div>
+                            <p class="visit-detail-label">Parking</p>
+                            <p class="visit-detail-value">Valet &amp; self-park<br>available on premises</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-frame fade-in">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.0!2d72.5!3d23.03!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sBodakdev%2C+Ahmedabad!5e0!3m2!1sen!2sin!4v1"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="KOMO by Kaffa location map"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ Reserve ═══ -->
+        <section id="reserve" class="reserve-section">
+            <div class="fade-in">
+                <p class="section-label" style="justify-content:center;"><span
+                        class="section-label-line"></span>Reservations</p>
+                <h2 class="section-heading">Your table <span class="accent">awaits</span></h2>
+                <p class="reserve-desc">Book ahead and we'll hold the best seat — alcove, hall, or window — for you and
+                    your gathering.</p>
+                <form class="reserve-form"
+                    onsubmit="event.preventDefault(); alert('Reservation request submitted! We will contact you shortly.');">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="tel" placeholder="Phone (+91)" required>
+                    <input type="email" placeholder="Email (optional)">
+                    <div class="reserve-row">
+                        <input type="date" required>
+                        <input type="time" required>
+                    </div>
+                    <div class="reserve-row">
+                        <select required>
+                            <option value="" disabled selected>Guests</option>
+                            <option>1 Guest</option>
+                            <option>2 Guests</option>
+                            <option>3 Guests</option>
+                            <option>4 Guests</option>
+                            <option>5 Guests</option>
+                            <option>6+ Guests</option>
+                        </select>
+                        <select>
+                            <option value="" disabled selected>Seating Preference</option>
+                            <option>Grand Hall</option>
+                            <option>Alcove</option>
+                            <option>Window</option>
+                            <option>Any</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="reserve-submit">Confirm Reservation</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div>
+                <p class="footer-brand-text">KOMO</p>
+                <p
+                    style="margin-top:1rem; font-size:11px; text-transform:uppercase; letter-spacing:0.3em; color:rgba(244,239,230,0.4);">
+                    by Kaffa Coffee Roasters</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-links-group">
+                    <h4>Navigate</h4>
+                    <a href="#story">Story</a>
+                    <a href="#ambience">Ambience</a>
+                    <a href="#menu">Menu</a>
+                    <a href="#visit">Visit</a>
+                    <a href="#reserve">Reserve</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Connect</h4>
+                    <a href="https://www.instagram.com/kaffa.coffee/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://wa.me/919925076666" target="_blank" rel="noopener">WhatsApp</a>
+                    <a href="tel:+919925076666">Call Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 KOMO by Kaffa Coffee Roasters. All rights reserved.</span>
+            <span>Bodakdev, Ahmedabad · Gujarat, India</span>
+        </div>
+    </footer>
+
+    <!-- Scroll Animations -->
+    <script>
+        // Simple Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(10, 8, 7, 0.95)';
+                navbar.style.borderBottomColor = 'rgba(255,255,255,0.1)';
+            } else {
+                navbar.style.background = 'rgba(10, 8, 7, 0.8)';
+                navbar.style.borderBottomColor = 'rgba(255,255,255,0.05)';
+            }
+        });
+    </script>
+</body>
+
+</html>
